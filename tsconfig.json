@@ -1,14 +1,13 @@
 {
   "compilerOptions": {
-    "module": "ESNext",
-    "moduleResolution": "NodeNext",
-    "target": "ES2020",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "target": "ESNext",
     "lib": ["ESNext"],
     "allowJs": true,
     "outDir": "./build",
     "esModuleInterop": true,
     "forceConsistentCasingInFileNames": true,
-    "types": ["node", "jest"],
     "baseUrl": "./",
     "strict": true,
     "noImplicitAny": true,
@@ -20,6 +19,6 @@
     "experimentalDecorators": true,
     "emitDecoratorMetadata": true
   },
-  "include": ["src/**/*","**/*.test.ts"],
+  "include": ["src/**/*"],
   "exclude": ["node_modules", "tests", "build", ".eslint.config.mjs"]
 }

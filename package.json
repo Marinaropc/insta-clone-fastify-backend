@@ -13,8 +13,7 @@
     "dev": "tsx watch src/server.ts",
     "poststart": "rimraf build",
     "lint": "eslint .",
-    "test": "NODE_OPTIONS=--experimental-vm-modules jest --config=jest.config.cjs"
-
+    "test": "jest"
   },
   "keywords": [],
   "author": "",

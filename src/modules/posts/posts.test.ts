@@ -1,6 +1,5 @@
 import Fastify from "fastify";
 import { postsRoutes } from "./posts.routes";
-import { jest } from '@jest/globals';
 
 describe("POST /posts", () => {
   it("should create a new post and return it with a 201 status code", async () => {
@@ -16,7 +15,7 @@ describe("POST /posts", () => {
     app.decorate("transactions", {
       posts: {
         getById: jest.fn(),
-        getAll: jest.fn<() => unknown[]>(),
+        getAll: jest.fn(),
         create: jest.fn().mockReturnValue(createdPost),
       },
     });
