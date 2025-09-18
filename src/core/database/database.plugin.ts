@@ -53,7 +53,7 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS highlights(
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   title TEXT,
-  cover_url TEXT NOT NULL,
+  img_url TEXT NOT NULL,
   created_at DATETIME DEFAULT CURRENT_TIMESTAMP
 );
 `);
