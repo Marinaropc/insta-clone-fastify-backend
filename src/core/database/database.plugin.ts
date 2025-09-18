@@ -38,6 +38,26 @@ async function databasePluginHelper(fastify: FastifyInstance) {
   );
 `);
 
+db.exec(`
+  CREATE TABLE IF NOT EXISTS tagged_posts(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  post_id INTEGER NOT NULL,
+  name TEXT,
+  FOREIGN KEY (post_id) REFERENCES posts(id)
+  ON DELETE CASCADE
+  ON UPDATE NO ACTION
+);
+`);
+
+db.exec(`
+  CREATE TABLE IF NOT EXISTS highlights(
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  title TEXT,
+  cover_url TEXT NOT NULL,
+  created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+);
+`);
+
   const transactions = createTransactionHelpers(db);
 
   fastify.decorate("db", db);

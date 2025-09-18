@@ -6,8 +6,8 @@ const reelsService = (fastify: FastifyInstance) => {
         getAll: async () => {
             fastify.log.info(`Retrieving all reels`);
 
-            const posts = fastify.transactions.reels.getAll();
-            return posts;
+            const reels = fastify.transactions.reels.getAll();
+            return reels;
         },
     };
 };
