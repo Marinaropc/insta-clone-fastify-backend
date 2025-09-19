@@ -10,6 +10,20 @@ const createTransactionHelpers = (db: Database) => {
     createPost: db.prepare(
       "INSERT INTO posts (img_url, caption) VALUES (@img_url, @caption) RETURNING *",
     ),
+    getAllReels: db.prepare("SELECT * FROM reels"),
+    getAllTagged: db.prepare(`
+      SELECT
+        tp.id AS id, 
+        p.img_url,
+        p.caption,
+        p.created_at AS created,
+        tp.name      AS tagged_by
+      FROM tagged_posts tp
+      JOIN posts p ON p.id = tp.post_id
+      ORDER BY p.created_at DESC
+    `),
+    getAllHighlights: db.prepare("SELECT* FROM highlights"),
+    getHighlightById: db.prepare("SELECT * FROM highlights WHERE id = ?")
   };
 
   const posts = {
@@ -23,9 +37,34 @@ const createTransactionHelpers = (db: Database) => {
       return statements.createPost.get(data);
     },
   };
+  
+  const reels = {
+    getAll: () =>{
+      return statements.getAllReels.all()
+    }
+  }
+
+  const tagged = {
+    getAll: () => {
+      return statements.getAllTagged.all()
+    }
+  }
+
+  const highlights = {
+    getAll: () => {
+      return statements.getAllHighlights.all()
+    },
+    getById: (id:number) => {
+      return statements.getHighlightById.get(id);
+
+    }
+  }
 
   return {
     posts,
+    reels,
+    tagged,
+    highlights,
   };
 };
 
