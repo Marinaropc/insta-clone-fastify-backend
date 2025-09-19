@@ -9,8 +9,8 @@ const createTaggedDtoSchema = z.object({
 const tagSchema = z.object({
     id: z.number(),
     img_url: z.string().url(),
-    caption: z.string(),
-    created: z.string(),
+    caption: z.string().nullable().optional(),
+    created: z.string().datetime(),
     tagged_by: z.string().nonempty(),
 })
 

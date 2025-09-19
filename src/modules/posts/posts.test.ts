@@ -21,6 +21,13 @@ describe("POST /posts", () => {
       reels: {
           getAll: jest.fn(),
       },
+      tagged: {
+        getAll:jest.fn(),
+      },
+      highlights: {
+        getAll: jest.fn(),
+        getById: jest.fn(),
+      },
   });
 
     app.register(postsRoutes);
@@ -51,7 +58,14 @@ describe("POST /posts", () => {
       },
       reels: {
         getAll: jest.fn()
-      }
+      },
+      tagged: {
+        getAll:jest.fn(),
+      },
+      highlights: {
+        getAll: jest.fn(),
+        getById: jest.fn(),
+      },
     });
   
     app.register(postsRoutes);

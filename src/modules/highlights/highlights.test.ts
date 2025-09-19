@@ -83,5 +83,35 @@ describe("GET /highlights", () => {
     expect(JSON.parse(response.payload)).toEqual(highlightsSchema[0]);
   });
 
+  it("should return 404 for a non-existent highlight ID", async () => {
+    const app = Fastify();
+
+    app.decorate("transactions", {
+      posts: {
+          create: jest.fn(),
+          getById: jest.fn(),
+          getAll: jest.fn(),
+      },
+      reels: {
+          getAll: jest.fn(),
+      },
+      tagged: {
+        getAll: jest.fn(),
+      },
+      highlights: {
+        getById: jest.fn().mockReturnValue(undefined),
+        getAll: jest.fn(),
+      },
+    });
+
+    app.register(highlightsRoutes);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/highlights/999",
+    });
+
+    expect(response.statusCode).toBe(404);
+  });
   
 });
