@@ -72,79 +72,31 @@ db.exec(`
     fastify.log.info("Seeding initial data…");
 
     const posts = [
-      {
-        img_url:
-          "https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=1200&q=80",
-        caption: "A brand new post from seed!",
-      },
-      {
-        img_url:
-          "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1200&q=80",
-        caption: "Second seeded post",
-      },
-      {
-        img_url:
-          "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=80",
-        caption: "Third seeded post",
-      },
+      { img_url: "https://images.unsplash.com/photo-1503023345310-bd7c1de61c7d?auto=format&fit=crop&w=1200&q=80", caption: "A brand new post from seed!" },
+      { img_url: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=1200&q=80", caption: "Second seeded post" },
+      { img_url: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=1200&q=80", caption: "Third seeded post" },
     ];
 
     const reels = [
-      {
-        video_url:
-          "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4",
-        thumbnail_url: "https://picsum.photos/id/1011/800/450",
-        caption: "First reel",
-        views: 100,
-      },
-      {
-        video_url:
-          "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_2mb.mp4",
-        thumbnail_url: "https://picsum.photos/id/1015/800/450",
-        caption: "Second reel",
-        views: 42,
-      },
+      { video_url: "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_1mb.mp4", thumbnail_url: "https://picsum.photos/id/1011/800/450", caption: "First reel", views: 100 },
+      { video_url: "https://sample-videos.com/video123/mp4/720/big_buck_bunny_720p_2mb.mp4", thumbnail_url: "https://picsum.photos/id/1015/800/450", caption: "Second reel", views: 42 },
     ];
 
     const highlights = [
-      {
-        img_url: "https://picsum.photos/id/1011/800/450",
-        title: "I am the first Highlight!",
-      },
-      {
-        img_url: "https://picsum.photos/id/1010/800/450",
-        title: "I am the second Highlight!",
-      },
+      { img_url: "https://picsum.photos/id/1011/800/450", title: "I am the first Highlight!" },
+      { img_url: "https://picsum.photos/id/1010/800/450", title: "I am the second Highlight!" },
     ];
 
-    const insertPost = db.prepare(
-      "INSERT INTO posts (img_url, caption) VALUES (?, ?)"
-    );
-    const insertReel = db.prepare(
-      "INSERT INTO reels (video_url, thumbnail_url, caption, views) VALUES (?, ?, ?, ?)"
-    );
-    const insertHighlight = db.prepare(
-      "INSERT INTO highlights (title, img_url) VALUES (?, ?)"
-    );
-    const insertTag = db.prepare(
-      "INSERT INTO tagged_posts (post_id, name) VALUES (?, ?)"
-    );
+    const insertPost = db.prepare("INSERT INTO posts (img_url, caption) VALUES (?, ?)");
+    const insertReel = db.prepare("INSERT INTO reels (video_url, thumbnail_url, caption, views) VALUES (?, ?, ?, ?)");
+    const insertHighlight = db.prepare("INSERT INTO highlights (title, img_url) VALUES (?, ?)");
+    const insertTag = db.prepare("INSERT INTO tagged_posts (post_id, name) VALUES (?, ?)");
 
     const seed = db.transaction(() => {
-      const postIds = posts.map((p) => {
-        const r = insertPost.run(p.img_url, p.caption);
-        return Number(r.lastInsertRowid);
-      });
+      const postIds = posts.map(p => Number(insertPost.run(p.img_url, p.caption).lastInsertRowid));
 
-      // reels
-      for (const r of reels) {
-        insertReel.run(r.video_url, r.thumbnail_url, r.caption, r.views);
-      }
-
-      // highlights
-      for (const h of highlights) {
-        insertHighlight.run(h.title, h.img_url);
-      }
+      reels.forEach(r => insertReel.run(r.video_url, r.thumbnail_url, r.caption, r.views));
+      highlights.forEach(h => insertHighlight.run(h.title, h.img_url));
 
       if (postIds.length >= 2) {
         insertTag.run(postIds[0], "alice");

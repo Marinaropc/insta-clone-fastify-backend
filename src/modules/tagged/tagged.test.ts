@@ -41,4 +41,36 @@ describe("GET /tagged/grid", () => {
     expect(response.statusCode).toBe(200);
     expect(JSON.parse(response.payload)).toEqual(tagSchema);
   });
+
+  it("should return 404 when no tagged posts exist", async () => {
+    const app = Fastify();
+
+    app.decorate("transactions", {
+      posts: {
+          create: jest.fn(),
+          getById: jest.fn(),
+          getAll: jest.fn(),
+      },
+      reels: {
+          getAll: jest.fn(),
+      },
+      tagged: {
+        getAll: jest.fn().mockReturnValue([]),
+      },
+      highlights: {
+        getAll: jest.fn(),
+        getById: jest.fn(),
+      }
+    });
+
+    app.register(taggedRoutes);
+
+    const response = await app.inject({
+      method: "GET",
+      url: "/tagged/grid",
+    });
+
+    expect(response.statusCode).toBe(404);
+    expect(JSON.parse(response.payload)).toEqual({ message: "No tagged posts found" });
+  });
 });
